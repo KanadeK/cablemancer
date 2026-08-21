@@ -19,8 +19,8 @@
 
 **Acceptance criteria:**
 
-- [ ] Valid v1 JSON becomes immutable typed model objects.
-- [ ] Malformed types, duplicates, bad references, directions, units, feature
+- [x] Valid v1 JSON becomes immutable typed model objects.
+- [x] Malformed types, duplicates, bad references, directions, units, feature
   tokens, file size, and non-finite/non-positive values fail explicitly.
 
 **Verification:** `python -m unittest tests.test_model -v`
@@ -33,10 +33,10 @@
 
 **Acceptance criteria:**
 
-- [ ] Widest viable paths respect channel, direction, unit, and features.
-- [ ] Results distinguish no path, missing feature, and capacity shortfall and
+- [x] Widest viable paths respect channel, direction, unit, and features.
+- [x] Results distinguish no path, missing feature, and capacity shortfall and
   name bottleneck links.
-- [ ] Cycles and equal-capacity ties remain deterministic.
+- [x] Cycles and equal-capacity ties remain deterministic.
 
 **Verification:** `python -m unittest tests.test_analyzer -v`
 
@@ -48,8 +48,8 @@
 
 **Acceptance criteria:**
 
-- [ ] Text, JSON, Markdown, and Mermaid include the same result facts.
-- [ ] Output is stable and contains the static-analysis claims boundary.
+- [x] Text, JSON, Markdown, and Mermaid include the same result facts.
+- [x] Output is stable and contains the static-analysis claims boundary.
 
 **Verification:** `python -m unittest tests.test_reports -v`
 
@@ -61,8 +61,8 @@
 
 **Acceptance criteria:**
 
-- [ ] `validate`, `analyze`, `demo`, and `--version` work as specified.
-- [ ] Real subprocesses prove exit codes 0, 1, and 2.
+- [x] `validate`, `analyze`, `demo`, and `--version` work as specified.
+- [x] Real subprocesses prove exit codes 0, 1, and 2.
 
 **Verification:** `python -m unittest tests.test_cli -v`
 

@@ -1,0 +1,120 @@
+{
+  "schema_version": 1,
+  "name": "One-cable USB4 desk",
+  "components": [
+    {"id": "laptop", "label": "Laptop", "kind": "computer"},
+    {"id": "dock", "label": "USB4 dock", "kind": "dock"},
+    {"id": "charger", "label": "100 W charger", "kind": "power_supply"},
+    {"id": "monitor", "label": "4K monitor", "kind": "display"},
+    {"id": "drive", "label": "External SSD", "kind": "storage"}
+  ],
+  "ports": [
+    {"id": "laptop.usbc", "component": "laptop", "label": "USB-C"},
+    {"id": "dock.host", "component": "dock", "label": "Host"},
+    {"id": "dock.power_in", "component": "dock", "label": "Power input"},
+    {"id": "dock.display", "component": "dock", "label": "Display output"},
+    {"id": "dock.storage", "component": "dock", "label": "Storage output"},
+    {"id": "charger.output", "component": "charger", "label": "USB-C output"},
+    {"id": "monitor.input", "component": "monitor", "label": "Display input"},
+    {"id": "drive.input", "component": "drive", "label": "USB-C input"}
+  ],
+  "links": [
+    {
+      "id": "charger-cable",
+      "label": "100 W charging cable",
+      "a": "charger.output",
+      "b": "dock.power_in",
+      "channels": [
+        {"channel": "power", "capacity": 100, "unit": "w", "direction": "a_to_b", "features": ["pd"]}
+      ]
+    },
+    {
+      "id": "dock-power-path",
+      "label": "Dock power delivery path",
+      "a": "dock.power_in",
+      "b": "dock.host",
+      "channels": [
+        {"channel": "power", "capacity": 90, "unit": "w", "direction": "a_to_b", "features": ["pd"]}
+      ]
+    },
+    {
+      "id": "host-cable",
+      "label": "USB4 host cable",
+      "a": "laptop.usbc",
+      "b": "dock.host",
+      "channels": [
+        {"channel": "power", "capacity": 100, "unit": "w", "direction": "b_to_a", "features": ["pd"]},
+        {"channel": "data", "capacity": 40, "unit": "gbps", "direction": "both", "features": ["usb4"]},
+        {"channel": "display", "capacity": 25.92, "unit": "gbps", "direction": "a_to_b", "features": ["dp_tunnel", "usb4"]}
+      ]
+    },
+    {
+      "id": "dock-display-path",
+      "label": "Dock display path",
+      "a": "dock.host",
+      "b": "dock.display",
+      "channels": [
+        {"channel": "display", "capacity": 25.92, "unit": "gbps", "direction": "a_to_b", "features": ["dp_tunnel", "usb4"]}
+      ]
+    },
+    {
+      "id": "monitor-cable",
+      "label": "Display cable",
+      "a": "dock.display",
+      "b": "monitor.input",
+      "channels": [
+        {"channel": "display", "capacity": 25.92, "unit": "gbps", "direction": "a_to_b", "features": ["dp_tunnel", "usb4"]}
+      ]
+    },
+    {
+      "id": "dock-storage-path",
+      "label": "Dock storage path",
+      "a": "dock.host",
+      "b": "dock.storage",
+      "channels": [
+        {"channel": "data", "capacity": 10, "unit": "gbps", "direction": "a_to_b", "features": ["usb4"]}
+      ]
+    },
+    {
+      "id": "drive-cable",
+      "label": "10 Gbps drive cable",
+      "a": "dock.storage",
+      "b": "drive.input",
+      "channels": [
+        {"channel": "data", "capacity": 10, "unit": "gbps", "direction": "a_to_b", "features": ["usb4"]}
+      ]
+    }
+  ],
+  "requirements": [
+    {
+      "id": "laptop-charge",
+      "label": "Charge the laptop",
+      "channel": "power",
+      "from": "charger.output",
+      "to": "laptop.usbc",
+      "minimum": 65,
+      "unit": "w",
+      "features": ["pd"]
+    },
+    {
+      "id": "monitor-video",
+      "label": "Drive the 4K monitor",
+      "channel": "display",
+      "from": "laptop.usbc",
+      "to": "monitor.input",
+      "minimum": 17.82,
+      "unit": "gbps",
+      "features": ["dp_tunnel", "usb4"]
+    },
+    {
+      "id": "ssd-data",
+      "label": "Reach the external SSD",
+      "channel": "data",
+      "from": "laptop.usbc",
+      "to": "drive.input",
+      "minimum": 10,
+      "unit": "gbps",
+      "features": ["usb4"]
+    }
+  ]
+}
