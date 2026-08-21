@@ -102,7 +102,7 @@
 
 **Acceptance criteria:**
 
-- [ ] Full quality, security, secret, author, and contributor checks pass.
+- [x] Full quality, security, secret, author, and contributor checks pass.
 - [ ] Clean `main`, public repository, green CI, immutable v0.1.0 tag, and
   downloadable Release assets are verified online.
 - [ ] Gmail self-delivery contains only verified URLs and results.
