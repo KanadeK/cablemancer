@@ -58,7 +58,7 @@ directed graph analyzer
 
 - [x] Task 7: Complete README, configuration, troubleshooting, security,
   contribution, changelog, CI, and release packaging.
-- [ ] Task 8: Run full review and acceptance; merge to clean `main`.
+- [x] Task 8: Run full review and acceptance; merge to clean `main`.
 - [ ] Task 9: Create the public repository, verify CI, publish v0.1.0, and
   confirm online assets/contributors.
 - [ ] Task 10: Send the verified release summary through Gmail.
