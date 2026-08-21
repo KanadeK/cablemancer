@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "name": "Undersized charging cable",
+  "components": [
+    {"id": "charger", "label": "65 W charger", "kind": "power_supply"},
+    {"id": "laptop", "label": "Laptop", "kind": "computer"}
+  ],
+  "ports": [
+    {"id": "charger.output", "component": "charger", "label": "USB-C output"},
+    {"id": "laptop.input", "component": "laptop", "label": "USB-C input"}
+  ],
+  "links": [
+    {
+      "id": "charging-cable",
+      "label": "45 W cable",
+      "a": "charger.output",
+      "b": "laptop.input",
+      "channels": [
+        {"channel": "power", "capacity": 45, "unit": "w", "direction": "a_to_b", "features": ["pd"]}
+      ]
+    }
+  ],
+  "requirements": [
+    {
+      "id": "charge-laptop",
+      "label": "Supply the requested laptop power",
+      "channel": "power",
+      "from": "charger.output",
+      "to": "laptop.input",
+      "minimum": 65,
+      "unit": "w",
+      "features": ["pd"]
+    }
+  ]
+}

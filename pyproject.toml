@@ -6,6 +6,7 @@ build-backend = "setuptools.build_meta"
 name = "cablemancer"
 version = "0.1.0"
 description = "Declarative preflight for USB-C desk capability paths"
+readme = "README.md"
 requires-python = ">=3.11"
 license = {file = "LICENSE"}
 authors = [
@@ -23,6 +24,11 @@ classifiers = [
   "Programming Language :: Python :: 3.13"
 ]
 dependencies = []
+
+[project.urls]
+Homepage = "https://github.com/KanadeK/cablemancer"
+Issues = "https://github.com/KanadeK/cablemancer/issues"
+Changelog = "https://github.com/KanadeK/cablemancer/blob/main/CHANGELOG.md"
 
 [project.scripts]
 cablemancer = "cablemancer.cli:entrypoint"

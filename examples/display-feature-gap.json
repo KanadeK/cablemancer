@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "name": "Display tunnel claim missing",
+  "components": [
+    {"id": "laptop", "label": "Laptop", "kind": "computer"},
+    {"id": "monitor", "label": "4K monitor", "kind": "display"}
+  ],
+  "ports": [
+    {"id": "laptop.output", "component": "laptop", "label": "USB-C output"},
+    {"id": "monitor.input", "component": "monitor", "label": "Display input"}
+  ],
+  "links": [
+    {
+      "id": "display-cable",
+      "label": "Cable with incomplete declared evidence",
+      "a": "laptop.output",
+      "b": "monitor.input",
+      "channels": [
+        {"channel": "display", "capacity": 25.92, "unit": "gbps", "direction": "a_to_b", "features": ["usb4"]}
+      ]
+    }
+  ],
+  "requirements": [
+    {
+      "id": "drive-monitor",
+      "label": "Drive the 4K monitor",
+      "channel": "display",
+      "from": "laptop.output",
+      "to": "monitor.input",
+      "minimum": 17.82,
+      "unit": "gbps",
+      "features": ["dp_tunnel", "usb4"]
+    }
+  ]
+}

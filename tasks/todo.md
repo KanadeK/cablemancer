@@ -74,9 +74,9 @@
 
 **Acceptance criteria:**
 
-- [ ] Healthy, bottleneck, feature-gap, and invalid examples exercise real code.
-- [ ] README and configuration guide let a new user reproduce each outcome.
-- [ ] Troubleshooting maps every gate failure to a repair command.
+- [x] Healthy, bottleneck, feature-gap, and invalid examples exercise real code.
+- [x] README and configuration guide let a new user reproduce each outcome.
+- [x] Troubleshooting maps every gate failure to a repair command.
 
 **Verification:** run documented quick start against committed examples.
 

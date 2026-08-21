@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "name": "Broken port reference",
+  "components": [
+    {"id": "laptop", "label": "Laptop", "kind": "computer"},
+    {"id": "monitor", "label": "Monitor", "kind": "display"}
+  ],
+  "ports": [
+    {"id": "laptop.output", "component": "laptop", "label": "USB-C output"},
+    {"id": "monitor.input", "component": "monitor", "label": "Display input"}
+  ],
+  "links": [
+    {
+      "id": "display-cable",
+      "label": "Display cable",
+      "a": "laptop.output",
+      "b": "missing.port",
+      "channels": [
+        {"channel": "display", "capacity": 20, "unit": "gbps", "direction": "a_to_b", "features": []}
+      ]
+    }
+  ],
+  "requirements": [
+    {
+      "id": "drive-monitor",
+      "label": "Drive the monitor",
+      "channel": "display",
+      "from": "laptop.output",
+      "to": "monitor.input",
+      "minimum": 10,
+      "unit": "gbps",
+      "features": []
+    }
+  ]
+}
