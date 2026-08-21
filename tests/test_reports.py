@@ -80,12 +80,14 @@ class ReportTests(unittest.TestCase):
 
     def test_mermaid_escapes_user_labels_as_data(self) -> None:
         config = valid_config()
-        config["ports"][0]["label"] = 'USB-C"]\nBAD --> X'  # type: ignore[index]
+        config["ports"][0]["label"] = 'USB-C | <unsafe> "quoted"'  # type: ignore[index]
         setup = parse_setup(config)
 
         diagram = render_mermaid(setup, analyze_setup(setup))
 
-        self.assertNotIn('"]\nBAD --> X', diagram)
+        self.assertNotIn("<unsafe>", diagram)
+        self.assertIn("&#124;", diagram)
+        self.assertIn("&lt;unsafe&gt;", diagram)
         self.assertIn("&quot;", diagram)
 
 

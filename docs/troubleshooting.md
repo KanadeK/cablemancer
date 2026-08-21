@@ -19,6 +19,7 @@ On Windows, `py -3.11` can replace `python` when the Python launcher is present.
 | `INVALID_JSON` | JSON syntax is invalid. | Open the reported line/column, fix JSON, then run `cablemancer validate FILE`. |
 | `INVALID_CONFIG` | A required field/type/token/value is wrong, or a field is unknown. | Fix the reported JSON path, then validate again. |
 | `DUPLICATE_ID`, `DUPLICATE_CHANNEL`, `DUPLICATE_FEATURE` | A value that must be unique is repeated. | Rename/remove the reported duplicate. |
+| `DUPLICATE_FIELD` | A JSON object repeats a field name. | Remove the duplicate; CableMancer never guesses which value was intended. |
 | `UNKNOWN_REFERENCE` | A component or port reference does not match a declared ID. | Fix the exact reported path; compare IDs case-sensitively. |
 | `NO_PATH` | Direction or channel declarations do not form a route. | Add the missing real segment or correct its direction; do not invent a capability. |
 | `UNIT_MISMATCH` | At least one path uses a different unit. | Normalize the source evidence and requirement to one honest unit. |

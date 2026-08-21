@@ -71,7 +71,8 @@ class Setup:
 
 def load_setup(path: str | Path) -> Setup:
     config_path = Path(path)
-    payload = config_path.read_bytes()
+    with config_path.open("rb") as stream:
+        payload = stream.read(MAX_CONFIG_BYTES + 1)
     if len(payload) > MAX_CONFIG_BYTES:
         raise ConfigError(
             "CONFIG_TOO_LARGE",
@@ -83,14 +84,25 @@ def load_setup(path: str | Path) -> Setup:
     except UnicodeDecodeError as error:
         raise ConfigError("INVALID_ENCODING", "$", "configuration must be UTF-8") from error
     try:
-        data = json.loads(text)
+        data = json.loads(text, object_pairs_hook=_unique_json_object)
     except json.JSONDecodeError as error:
         raise ConfigError(
             "INVALID_JSON",
             "$",
             f"invalid JSON at line {error.lineno}, column {error.colno}",
         ) from error
+    except RecursionError as error:
+        raise ConfigError("INVALID_JSON", "$", "JSON nesting is too deep") from error
     return parse_setup(data)
+
+
+def _unique_json_object(pairs: list[tuple[str, Any]]) -> dict[str, Any]:
+    value: dict[str, Any] = {}
+    for key, item in pairs:
+        if key in value:
+            raise ConfigError("DUPLICATE_FIELD", "$", f"duplicate JSON field {key!r}")
+        value[key] = item
+    return value
 
 
 def parse_setup(data: object) -> Setup:
@@ -255,6 +267,8 @@ def _fields(
 def _text(value: object, path: str) -> str:
     if not isinstance(value, str) or not value.strip():
         _fail(path, "must be a non-empty string")
+    if not value.isprintable():
+        _fail(path, "must not contain control or formatting characters")
     return value
 
 

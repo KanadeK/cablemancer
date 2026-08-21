@@ -125,6 +125,12 @@ class ParseSetupTests(unittest.TestCase):
 
         self.assert_config_error(config, "INVALID_CONFIG", "$.components[0].lable")
 
+    def test_rejects_control_characters_in_human_labels(self) -> None:
+        config = valid_config()
+        config["components"][0]["label"] = "Laptop\n[PASS] forged"  # type: ignore[index]
+
+        self.assert_config_error(config, "INVALID_CONFIG", "$.components[0].label")
+
     def test_rejects_duplicate_component_id(self) -> None:
         config = valid_config()
         config["components"][1]["id"] = "laptop"  # type: ignore[index]
@@ -234,6 +240,33 @@ class LoadSetupTests(unittest.TestCase):
 
         self.assertEqual(raised.exception.code, "INVALID_JSON")
         self.assertIn("line 1", str(raised.exception))
+
+    def test_rejects_duplicate_json_field_instead_of_using_last_value(self) -> None:
+        text = json.dumps(valid_config()).replace(
+            '"name": "One-cable desk"',
+            '"name": "shadow", "name": "One-cable desk"',
+            1,
+        )
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "duplicate.json"
+            path.write_text(text, encoding="utf-8")
+
+            with self.assertRaises(ConfigError) as raised:
+                load_setup(path)
+
+        self.assertEqual(raised.exception.code, "DUPLICATE_FIELD")
+        self.assertIn("'name'", raised.exception.message)
+
+    def test_rejects_excessive_json_nesting_without_raw_traceback(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "nested.json"
+            path.write_text("[" * 5_000 + "0" + "]" * 5_000, encoding="utf-8")
+
+            with self.assertRaises(ConfigError) as raised:
+                load_setup(path)
+
+        self.assertEqual(raised.exception.code, "INVALID_JSON")
+        self.assertIn("nesting", raised.exception.message)
 
     def test_rejects_file_over_size_limit_before_parsing(self) -> None:
         with tempfile.TemporaryDirectory() as directory:

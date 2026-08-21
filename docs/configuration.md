@@ -51,7 +51,9 @@ unknown fields fail instead of being ignored as possible typos.
 
 All arrays must be non-empty. IDs, kinds, units, and feature names are lowercase
 tokens using letters, digits, `.`, `_`, `/`, or `-`; a token must begin with a
-letter. IDs are unique within their own collection.
+letter. IDs are unique within their own collection. Human-readable names and
+labels must be printable single-line text so reports cannot contain forged
+status lines or terminal controls.
 
 ## Root fields
 
