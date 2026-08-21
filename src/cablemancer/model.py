@@ -10,6 +10,7 @@ from typing import Any
 from .errors import ConfigError
 
 MAX_CONFIG_BYTES = 1_000_000
+MAX_JSON_DEPTH = 256
 CHANNELS = frozenset({"power", "data", "display"})
 DIRECTIONS = frozenset({"both", "a_to_b", "b_to_a"})
 TOKEN_PATTERN = re.compile(r"^[a-z][a-z0-9._/-]{0,63}$")
@@ -93,6 +94,7 @@ def load_setup(path: str | Path) -> Setup:
         ) from error
     except RecursionError as error:
         raise ConfigError("INVALID_JSON", "$", "JSON nesting is too deep") from error
+    _validate_json_depth(data)
     return parse_setup(data)
 
 
@@ -103,6 +105,18 @@ def _unique_json_object(pairs: list[tuple[str, Any]]) -> dict[str, Any]:
             raise ConfigError("DUPLICATE_FIELD", "$", f"duplicate JSON field {key!r}")
         value[key] = item
     return value
+
+
+def _validate_json_depth(value: Any) -> None:
+    pending = [(value, 1)]
+    while pending:
+        current, depth = pending.pop()
+        if depth > MAX_JSON_DEPTH:
+            raise ConfigError("INVALID_JSON", "$", "JSON nesting is too deep")
+        if isinstance(current, dict):
+            pending.extend((item, depth + 1) for item in current.values())
+        elif isinstance(current, list):
+            pending.extend((item, depth + 1) for item in current)
 
 
 def parse_setup(data: object) -> Setup:
