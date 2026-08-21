@@ -88,9 +88,9 @@
 
 **Acceptance criteria:**
 
-- [ ] Acceptance script runs tests, compile, deterministic demo, wheel build,
+- [x] Acceptance script runs tests, compile, deterministic demo, wheel build,
   clean-install smoke, and package-content checks.
-- [ ] CI covers Windows, macOS, and Linux; release workflow attaches artifacts.
+- [x] CI covers Windows, macOS, and Linux; release workflow attaches artifacts.
 
 **Verification:** `python scripts/verify.py`
 
