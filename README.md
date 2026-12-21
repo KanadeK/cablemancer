@@ -2,7 +2,7 @@
 
 [![CI](https://github.com/KanadeK/cablemancer/actions/workflows/ci.yml/badge.svg)](https://github.com/KanadeK/cablemancer/actions/workflows/ci.yml)
 [![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-3776AB)](https://www.python.org/)
-[![MIT license](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
+[![License: MITNC-1.0](https://img.shields.io/badge/License-MITNC--1.0-red.svg)](LICENSE)
 
 **Infrastructure as code for the cable behind your desk.**
 
@@ -135,4 +135,4 @@ smoke test in a fresh virtual environment. CI runs the same gate on Linux,
 macOS, and Windows.
 
 See [CONTRIBUTING.md](CONTRIBUTING.md) for changes and [SECURITY.md](SECURITY.md)
-for vulnerability reports. CableMancer is available under the [MIT license](LICENSE).
+for vulnerability reports. CableMancer is available under the [MITNC-1.0](LICENSE).

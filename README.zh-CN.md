@@ -79,4 +79,4 @@ python scripts/verify.py
 一键验收会覆盖测试、编译、确定性输出、wheel 构建、包内容以及全新虚拟环境中
 安装后的 CLI 冒烟。具体失败修复见 [docs/troubleshooting.md](docs/troubleshooting.md)。
 
-项目采用 [MIT License](LICENSE)。
+项目采用 [MITNC-1.0](LICENSE)。
